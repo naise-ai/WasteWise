@@ -37,7 +37,6 @@ const DEPTH_SURFACE_SELECTOR = [
   '.quick-action-btn',
   '.form-control',
   '.btn:not(:disabled)',
-  '.demo-btn:not(:disabled)',
   '.header-icon-btn:not(:disabled)',
   'button:not(:disabled):not(.password-toggle)',
   '.nav-item',
@@ -91,7 +90,7 @@ function AppContent() {
       const y = Math.max(-1, Math.min(1, ((pointerEvent.clientY - bounds.top) / bounds.height) * 2 - 1));
       const isFormField = surface.matches('.form-control');
       const isControl = surface.matches(
-        'button, .btn, .demo-btn, .header-icon-btn, .nav-item, .sidebar-user, .login-brand-icon'
+        'button, .btn, .header-icon-btn, .nav-item, .sidebar-user, .login-brand-icon'
       );
       const tiltLimit = isFormField ? 1 : isControl ? 1.8 : 4.2;
 

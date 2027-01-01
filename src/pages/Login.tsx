@@ -6,11 +6,6 @@ import '../styles/login.css';
 
 type AccountKind = 'canteen' | 'partner';
 
-const DEMO_ACCOUNTS = {
-  canteen: { email: 'naise.shekhar@vsit.edu.in', password: 'admin@123' },
-  partner: { email: 'rescue@wastewise.org', password: 'rescue@123' },
-};
-
 export default function Login() {
   const dispatch = useAppDispatch();
   const [accountKind, setAccountKind] = useState<AccountKind>('canteen');
@@ -71,22 +66,6 @@ export default function Login() {
       dispatch({ type: 'LOGIN_SUCCESS', payload: user });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'We could not create your account. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDemo = async () => {
-    const demo = DEMO_ACCOUNTS[accountKind];
-    setEmail(demo.email);
-    setPassword(demo.password);
-    setError('');
-    setLoading(true);
-    try {
-      const { user } = await authService.login(demo.email, demo.password);
-      dispatch({ type: 'LOGIN_SUCCESS', payload: user });
-    } catch (err) {
-      setError(`Demo sign-in failed: ${err instanceof Error ? err.message : 'Please try again.'}`);
     } finally {
       setLoading(false);
     }
@@ -180,12 +159,6 @@ export default function Login() {
               {isRegistering ? 'Already registered? Sign in' : 'New organization? Create a partner account'}
             </button>}
 
-            {!isRegistering && <>
-              <div className="login-divider"><span>or explore with a demo</span></div>
-              <button type="button" className="demo-btn" onClick={handleDemo} disabled={loading}>
-                {partnerMode ? '🌱 Open the rescue partner demo' : '📊 Open the canteen demo'}
-              </button>
-            </>}
           </form>
           <p className="login-footer-note">A shared network for less waste and more good meals.</p>
         </div>
